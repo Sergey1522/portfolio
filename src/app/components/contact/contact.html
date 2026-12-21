@@ -1,0 +1,128 @@
+<section id="contact" class="py-24 relative">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="mb-12 text-center">
+      <p class="section-num mb-3">// 06 · Контакты</p>
+      <h2 class="text-4xl md:text-5xl font-bold">
+        Готов к <span class="gradient-text">сотрудничеству</span>
+      </h2>
+      <p class="text-gray-400 mt-4 max-w-xl mx-auto">
+        Ищу возможность присоединиться к команде в качестве Junior Angular/Frontend Developer.
+        Открыт к стажировкам, junior-позициям и интересным проектам.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-5 gap-6">
+      <div class="md:col-span-2 space-y-3">
+        <a [href]="'mailto:' + person.email" class="glass rounded-xl p-5 flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-lg bg-red-500/10 text-red-400 flex items-center justify-center"
+          >
+            <i class="fa-solid fa-envelope text-xl"></i>
+          </div>
+          <div>
+            <div class="text-xs text-gray-500">Email</div>
+            <div class="text-sm">{{ person.email }}</div>
+          </div>
+        </a>
+        <a
+          [href]="person.telegram"
+          target="_blank"
+          rel="noopener"
+          class="glass rounded-xl p-5 flex items-center gap-4"
+        >
+          <div
+            class="w-12 h-12 rounded-lg bg-orange-500/10 text-orange-400 flex items-center justify-center"
+          >
+            <i class="fa-brands fa-telegram text-xl"></i>
+          </div>
+          <div>
+            <div class="text-xs text-gray-500">Telegram</div>
+            <div class="text-sm">@sergey_isaev_dev</div>
+          </div>
+        </a>
+        <a
+          [href]="person.github"
+          target="_blank"
+          rel="noopener"
+          class="glass rounded-xl p-5 flex items-center gap-4"
+        >
+          <div class="w-12 h-12 rounded-lg bg-white/10 text-white flex items-center justify-center">
+            <i class="fa-brands fa-github text-xl"></i>
+          </div>
+          <div>
+            <div class="text-xs text-gray-500">GitHub</div>
+            <div class="text-sm">github.com/Sergey1522</div>
+          </div>
+        </a>
+        <a [href]="'tel:' + person.phone" class="glass rounded-xl p-5 flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-lg bg-green-500/10 text-green-400 flex items-center justify-center"
+          >
+            <i class="fa-solid fa-phone text-xl"></i>
+          </div>
+          <div>
+            <div class="text-xs text-gray-500">Телефон</div>
+            <div class="text-sm">{{ person.phone }}</div>
+          </div>
+        </a>
+      </div>
+
+      <form
+        [formGroup]="form"
+        (ngSubmit)="onSubmit()"
+        class="md:col-span-3 glass rounded-2xl p-8 space-y-4"
+      >
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs text-gray-400 mb-2 block">Имя</label>
+            <input
+              formControlName="name"
+              class="input-field w-full px-4 py-3 rounded-lg text-sm"
+              placeholder="Ваше имя"
+            />
+          </div>
+          <div>
+            <label class="text-xs text-gray-400 mb-2 block">Email</label>
+            <input
+              formControlName="email"
+              type="email"
+              class="input-field w-full px-4 py-3 rounded-lg text-sm"
+              placeholder="your@email.com"
+            />
+          </div>
+        </div>
+        <div>
+          <label class="text-xs text-gray-400 mb-2 block">Тема</label>
+          <select formControlName="subject" class="input-field w-full px-4 py-3 rounded-lg text-sm">
+            <option>Предложение о работе</option>
+            <option>Стажировка</option>
+            <option>Фриланс-проект</option>
+            <option>Другое</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-gray-400 mb-2 block">Сообщение</label>
+          <textarea
+            formControlName="message"
+            rows="5"
+            class="input-field w-full px-4 py-3 rounded-lg text-sm resize-none"
+            placeholder="Расскажите о вакансии или проекте..."
+          ></textarea>
+        </div>
+        <button
+          type="submit"
+          [disabled]="form.invalid || contactService.sending()"
+          class="btn-primary w-full py-3 rounded-lg font-semibold inline-flex items-center justify-center gap-2"
+        >
+          Отправить сообщение <i class="fa-solid fa-paper-plane text-sm"></i>
+        </button>
+        @if (contactService.sent()) {
+          <div class="text-center text-sm text-green-400">
+            <i class="fa-solid fa-check-circle"></i> Спасибо! Сообщение отправлено. Отвечу в течение
+            дня.
+          </div>
+        }
+      </form>
+    </div>
+  </div>
+</section>

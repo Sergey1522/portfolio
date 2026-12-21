@@ -1,1 +1,345 @@
-/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  --bg: #0b1020;
+  --bg-2: #111832;
+  --card: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #dd0031;
+  --accent-2: #ff6b35;
+  --gold: #f5b400;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+.mono {
+  font-family: 'Fira Code', monospace;
+}
+
+.bg-pattern {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(221, 0, 49, 0.12), transparent 35%),
+    radial-gradient(circle at 85% 80%, rgba(245, 180, 0, 0.08), transparent 40%),
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size:
+    auto,
+    auto,
+    50px 50px,
+    50px 50px;
+}
+
+.glass {
+  background: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #dd0031 0%, #ff6b35 50%, #f5b400 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-badge {
+  background: linear-gradient(135deg, #dd0031, #ff6b35);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #dd0031 0%, #ff6b35 100%);
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px -5px rgba(221, 0, 49, 0.5);
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -5px rgba(221, 0, 49, 0.7);
+  }
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  &:hover {
+    border-color: var(--accent);
+    background: rgba(221, 0, 49, 0.08);
+    color: white;
+  }
+}
+
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #dd0031, #f5b400);
+    transition: width 0.3s ease;
+  }
+  &:hover::after {
+    width: 100%;
+  }
+  &:hover {
+    color: white;
+  }
+}
+
+.section-num {
+  font-family: 'Fira Code', monospace;
+  color: var(--accent);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+}
+
+.tag {
+  background: rgba(221, 0, 49, 0.1);
+  border: 1px solid rgba(221, 0, 49, 0.3);
+  color: #ff8a9f;
+}
+
+.skill-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #dd0031, #ff6b35, #f5b400);
+  border-radius: 999px;
+  transition: width 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+  }
+}
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.project-card {
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  &:hover {
+    transform: translateY(-8px);
+    border-color: rgba(221, 0, 49, 0.5);
+  }
+  &:hover .project-overlay {
+    opacity: 1;
+  }
+}
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(221, 0, 49, 0.9), rgba(255, 107, 53, 0.9));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.cert-card {
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #dd0031, #ff6b35, #f5b400);
+  }
+  &:hover {
+    transform: translateY(-5px) scale(1.01);
+    border-color: rgba(245, 180, 0, 0.4);
+    box-shadow: 0 20px 40px -15px rgba(221, 0, 49, 0.3);
+  }
+}
+
+.seal {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f5b400 0%, #dd0031 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 0 4px rgba(245, 180, 0, 0.2),
+    0 0 20px rgba(245, 180, 0, 0.3);
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 2px dashed rgba(245, 180, 0, 0.4);
+    border-radius: 50%;
+    animation: rotateSeal 20s linear infinite;
+  }
+}
+@keyframes rotateSeal {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+  &::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, #dd0031, #ff6b35, #f5b400);
+  }
+}
+.timeline-item {
+  position: relative;
+  padding-bottom: 2rem;
+}
+.timeline-dot {
+  position: absolute;
+  left: -2rem;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 0 4px rgba(221, 0, 49, 0.15);
+}
+
+.input-field {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  color: var(--text);
+  &:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(221, 0, 49, 0.05);
+    box-shadow: 0 0 0 3px rgba(221, 0, 49, 0.15);
+  }
+}
+
+.mobile-menu {
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+.mobile-menu.open {
+  transform: translateX(0);
+}
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 40;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.menu-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.stat-card {
+  transition: all 0.3s ease;
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(221, 0, 49, 0.4);
+  }
+}
+
+.angular-shield {
+  animation: rotateShield 20s linear infinite;
+}
+@keyframes rotateShield {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.angular-shield-inner {
+  animation: counterRotate 20s linear infinite;
+}
+@keyframes counterRotate {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.float-badge {
+  animation: floatBadge 3s ease-in-out infinite;
+}
+.float-badge.delay-1 {
+  animation-delay: 0.5s;
+}
+.float-badge.delay-2 {
+  animation-delay: 1s;
+}
+@keyframes floatBadge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.hero-glow {
+  background: radial-gradient(circle, rgba(221, 0, 49, 0.2) 0%, transparent 70%);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #dd0031, #f5b400);
+  border-radius: 4px;
+}

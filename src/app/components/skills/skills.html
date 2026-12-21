@@ -1,0 +1,74 @@
+<section id="skills" class="py-24 relative">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="mb-16">
+          <p class="section-num mb-3">// 02 · Навыки</p>
+          <h2 class="text-4xl md:text-5xl font-bold">Технический <span class="gradient-text">стек</span></h2>
+          <p class="text-gray-400 mt-4 max-w-2xl">
+            Активно развиваюсь в экосистеме Angular. Уверенно владею базой, углубляю знания в архитектуре и сложных паттернах.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="glass rounded-2xl p-8">
+            <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+              <i class="fa-brands fa-angular text-red-500"></i> Основной стек
+            </h3>
+            <div class="space-y-5">
+              @for (s of skills; track s.name) {
+                <div>
+                  <div class="flex justify-between mb-2 text-sm">
+                    <span>{{ s.name }}</span>
+                    <span class="mono text-amber-400">{{ s.level }}%</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-fill" [style.width.%]="s.level"></div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="glass rounded-2xl p-8">
+            <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+              <i class="fa-solid fa-toolbox text-amber-400"></i> Инструменты и технологии
+            </h3>
+            <div class="grid grid-cols-3 gap-3 mb-6">
+              @for (t of techStack; track t.name) {
+                <div class="glass rounded-xl p-4 text-center hover:border-red-500/40 transition">
+                  <i class="text-3xl mb-2 {{ t.icon }} {{ t.color }}"></i>
+                  <div class="text-xs">{{ t.name }}</div>
+                </div>
+              }
+            </div>
+
+            <div class="pt-5 border-t border-white/5">
+              <h4 class="text-sm text-gray-400 mb-3">Также изучаю:</h4>
+              <div class="flex flex-wrap gap-2">
+                @for (tag of alsoLearning; track tag) {
+                  <span class="tag px-3 py-1 rounded-full text-xs">{{ tag }}</span>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 glass rounded-2xl p-8">
+          <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-heart text-red-500"></i> Soft Skills
+          </h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            @for (s of softSkills; track s.title) {
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center">
+                  <i class="{{ s.icon }} {{ s.color }}"></i>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold">{{ s.title }}</div>
+                  <div class="text-xs text-gray-500">{{ s.desc }}</div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>

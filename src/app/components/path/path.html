@@ -1,0 +1,51 @@
+<section id="path" class="py-24 relative">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="mb-16">
+          <p class="section-num mb-3">// 05 · Путь в IT</p>
+          <h2 class="text-4xl md:text-5xl font-bold">Мой <span class="gradient-text">путь обучения</span></h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-10">
+          <div>
+            <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+              <i class="fa-solid fa-graduation-cap text-red-500"></i> Обучение
+            </h3>
+            <div class="timeline">
+              @for (item of learning; track item.title) {
+                <div class="timeline-item">
+                  <div class="timeline-dot" [style.border-color]="item.color"></div>
+                  <div class="glass rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
+                      <h4 class="font-semibold">{{ item.title }}</h4>
+                      <span class="mono text-xs text-amber-400">{{ item.period }}</span>
+                    </div>
+                    <p class="text-sm text-red-400 font-medium">{{ item.org }}</p>
+                    <p class="text-sm text-gray-500 mt-2">{{ item.desc }}</p>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-semibold mb-6 flex items-center gap-2">
+              <i class="fa-solid fa-bullseye text-amber-400"></i> Цели и планы
+            </h3>
+            <div class="timeline">
+              @for (item of goals; track item.title) {
+                <div class="timeline-item">
+                  <div class="timeline-dot" [style.border-color]="item.color"></div>
+                  <div class="glass rounded-xl p-5">
+                    <div class="flex items-center justify-between mb-2 flex-wrap gap-2">
+                      <h4 class="font-semibold">{{ item.title }}</h4>
+                      <span class="mono text-xs text-amber-400">{{ item.period }}</span>
+                    </div>
+                    <p class="text-sm text-gray-400">{{ item.desc }}</p>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

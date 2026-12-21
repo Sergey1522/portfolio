@@ -1,0 +1,48 @@
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+            [class.glass]="scrolled()" [class.border-b]="scrolled()">
+      <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-3 font-bold text-lg">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center brand-badge">
+            <span class="text-white mono text-sm font-bold">СИ</span>
+          </div>
+          <div class="hidden sm:block">
+            <div class="text-sm leading-none">Сергей Исаев</div>
+            <div class="text-xs text-gray-400 leading-none mt-1 mono">Angular Developer</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 text-sm text-gray-400">
+          <a href="#about" class="nav-link">Обо мне</a>
+          <a href="#skills" class="nav-link">Навыки</a>
+          <a href="#certificates" class="nav-link">Сертификаты</a>
+          <a href="#projects" class="nav-link">Проекты</a>
+          <a href="#path" class="nav-link">Путь</a>
+          <a href="#contact" class="nav-link">Контакты</a>
+        </nav>
+
+        <a href="#contact" class="hidden md:inline-flex btn-primary px-5 py-2 rounded-lg text-sm font-semibold">
+          Связаться
+        </a>
+
+        <button class="md:hidden text-2xl" (click)="menuOpen.set(true)" aria-label="Открыть меню">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div class="menu-backdrop" [class.open]="menuOpen()" (click)="menuOpen.set(false)"></div>
+      <aside class="mobile-menu fixed top-0 right-0 bottom-0 w-72 z-50 glass p-6 md:hidden"
+             [class.open]="menuOpen()">
+        <button class="absolute top-4 right-4 text-2xl" (click)="menuOpen.set(false)" aria-label="Закрыть меню">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="flex flex-col gap-5 mt-16 text-gray-300">
+          @for (link of links; track link.href) {
+            <a [href]="link.href" (click)="menuOpen.set(false)">{{ link.label }}</a>
+          }
+          <a href="#contact" class="btn-primary px-5 py-2 rounded-lg text-sm font-semibold text-center mt-4" (click)="menuOpen.set(false)">
+            Связаться
+          </a>
+        </div>
+      </aside>
+    </header>

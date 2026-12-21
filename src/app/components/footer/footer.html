@@ -1,0 +1,11 @@
+<footer class="border-t border-white/5 py-8 mt-10">
+      <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+        <div class="mono">© 2026 {{ person.name }} · {{ person.role }} · Сделано с <span class="text-red-500">♥</span></div>
+        <div class="flex items-center gap-5">
+          <a [href]="person.github" target="_blank" rel="noopener" class="hover:text-white transition"><i class="fa-brands fa-github"></i></a>
+          <a [href]="person.linkedin" target="_blank" rel="noopener" class="hover:text-white transition"><i class="fa-brands fa-linkedin"></i></a>
+          <a [href]="person.telegram" target="_blank" rel="noopener" class="hover:text-white transition"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#home" class="hover:text-white transition"><i class="fa-solid fa-arrow-up"></i> Наверх</a>
+        </div>
+      </div>
+    </footer>
