@@ -160,7 +160,7 @@ export const PROJECTS: Project[] = [
     icon: 'fa-solid fa-calculator',
     color: 'from-red-500 to-orange-500',
     demo: '#',
-    code: 'https://github.com/Sergey1522/graduate_work',
+    code: 'https://sergey1522.github.io/nutrition-calculator/',
   },
   {
     title: 'Серверная часть (Node.js / Express)',
@@ -169,16 +169,16 @@ export const PROJECTS: Project[] = [
     icon: 'fa-solid fa-server',
     color: 'from-orange-500 to-amber-500',
     demo: '#',
-    code: 'https://github.com/Sergey1522/graduate_work',
+    code: 'https://github.com/Sergey1522/da-candles-backend',
   },
   {
     title: 'Интернет-магазин',
-    desc: 'Адаптивная многостраничная верстка с Bootstrap и SCSS. Корректное отображение на экранах любого размера.',
-    tags: ['HTML5', 'SCSS', 'Bootstrap', 'Адаптив'],
+    desc: 'Адаптивная верстка с Angular и SCSS. Корректное отображение на экранах любого размера.',
+    tags: ['HTML5', 'SCSS', 'Angular', 'Адаптив'],
     icon: 'fa-solid fa-cart-shopping',
     color: 'from-amber-500 to-yellow-500',
     demo: '#',
-    code: 'https://github.com/Sergey1522',
+    code: 'https://sergey1522.github.io/da-candles/',
   },
   {
     title: 'Портфолио на Angular',
@@ -187,7 +187,7 @@ export const PROJECTS: Project[] = [
     icon: 'fa-solid fa-user-tie',
     color: 'from-red-600 to-red-400',
     demo: '#',
-    code: 'https://github.com/Sergey1522',
+    code: 'https://sergey1522.github.io/portfolio/',
   },
 ];
 
