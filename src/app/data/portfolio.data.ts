@@ -5,6 +5,8 @@ export interface Certificate {
   date: string;
   id: string;
   hours: string;
+  hoursValue: number;
+  hoursUnit: 'hours' | 'months';
   icon: string;
   color: string;
   image?: string;
@@ -115,6 +117,8 @@ export const CERTIFICATES: Certificate[] = [
     date: '12 декабря 2023',
     id: '№ 10408',
     hours: 'Онлайн-интенсив',
+    hoursValue: 1,
+    hoursUnit: 'months',
     icon: 'fa-solid fa-laptop-code',
     color: 'from-purple-500 to-indigo-500',
     image: 'assets/images/certificates/itlogia-frontend-start.jpg',
@@ -126,10 +130,13 @@ export const CERTIFICATES: Certificate[] = [
     date: '10 декабря 2026',
     id: '№ 1028',
     hours: '12-месячный курс',
+    hoursValue: 12,
+    hoursUnit: 'months',
     icon: 'fa-graduation-cap',
     color: 'from-red-500 to-orange-500',
     image: 'assets/images/certificates/itlogia-frontend-course.jpg',
   },
+
   {
     title: 'Удостоверение о повышении квалификации',
     subtitle: 'Программирование на JavaScript — Базовый курс',
@@ -137,6 +144,8 @@ export const CERTIFICATES: Certificate[] = [
     date: '30 октября 2019',
     id: '№ 33-1771',
     hours: '36 часов',
+    hoursValue: 36,
+    hoursUnit: 'hours',
     icon: 'fa-solid fa-certificate',
     color: 'from-blue-600 to-cyan-500',
     image: 'assets/images/certificates/nnnu-js.jpg',
@@ -229,3 +238,7 @@ export const GOALS: TimelineItem[] = [
     color: '#dd0031',
   },
 ];
+export const TOTAL_STUDY_MONTHS = CERTIFICATES.reduce((sum, c) => {
+  if (c.hoursUnit === 'months') return sum + c.hoursValue;
+  return sum + Math.round(c.hoursValue / 36);
+}, 0);

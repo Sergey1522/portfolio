@@ -1,83 +1,104 @@
- <section id="about" class="py-24 relative">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="mb-16">
-          <p class="section-num mb-3">// 01 · Обо мне</p>
-          <h2 class="text-4xl md:text-5xl font-bold">Моя <span class="gradient-text">история</span></h2>
-        </div>
+<section id="about" class="py-24 relative">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="mb-16">
+      <p class="section-num mb-3">// 01 · Обо мне</p>
+      <h2 class="text-4xl md:text-5xl font-bold">Моя <span class="gradient-text">история</span></h2>
+    </div>
 
-        <div class="grid md:grid-cols-3 gap-8">
-          <div class="md:col-span-2">
-            <div class="glass rounded-2xl p-8">
-              <div class="flex items-center gap-3 mb-5">
-                <div class="w-12 h-12 rounded-full flex items-center justify-center brand-badge">
-                  <i class="fa-solid fa-quote-left text-white"></i>
-                </div>
-                <div>
-                  <h3 class="font-semibold">Никогда не поздно начать</h3>
-                  <p class="text-xs text-gray-500 mono">Моя философия</p>
-                </div>
-              </div>
-              @for (p of about; track p) {
-                <p class="text-gray-400 leading-relaxed mb-4">{{ p }}</p>
-              }
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="md:col-span-2">
+        <div class="glass rounded-2xl p-8">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center brand-badge">
+              <i class="fa-solid fa-quote-left text-white"></i>
             </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
-              <div class="stat-card glass rounded-xl p-5 text-center">
-                <div class="text-3xl font-bold gradient-text">{{ person.age }}</div>
-                <div class="text-xs text-gray-400 mt-1">лет жизни</div>
-              </div>
-              <div class="stat-card glass rounded-xl p-5 text-center">
-                <div class="text-3xl font-bold gradient-text">6</div>
-                <div class="text-xs text-gray-400 mt-1">мес. обучения</div>
-              </div>
-              <div class="stat-card glass rounded-xl p-5 text-center">
-                <div class="text-3xl font-bold gradient-text">4</div>
-                <div class="text-xs text-gray-400 mt-1">проекта</div>
-              </div>
-              <div class="stat-card glass rounded-xl p-5 text-center">
-                <div class="text-3xl font-bold gradient-text">3</div>
-                <div class="text-xs text-gray-400 mt-1">сертификата</div>
-              </div>
+            <div>
+              <h3 class="font-semibold">Никогда не поздно начать</h3>
+              <p class="text-xs text-gray-500 mono">Моя философия</p>
             </div>
           </div>
+          @for (p of about; track p) {
+            <p class="text-gray-400 leading-relaxed mb-4">{{ p }}</p>
+          }
+        </div>
 
-          <div>
-            <div class="glass rounded-2xl p-6 sticky top-24">
-              <h3 class="font-semibold mb-5 flex items-center gap-2">
-                <i class="fa-solid fa-user text-red-500"></i> Кратко обо мне
-              </h3>
-              <ul class="space-y-4 text-sm">
-                <li class="flex items-start gap-3">
-                  <i class="fa-solid fa-id-card text-amber-400 mt-1"></i>
-                  <div><div class="text-xs text-gray-500">Имя</div><div>{{ person.name }}</div></div>
-                </li>
-                <li class="flex items-start gap-3">
-                  <i class="fa-solid fa-cake-candles text-amber-400 mt-1"></i>
-                  <div><div class="text-xs text-gray-500">Возраст</div><div>{{ person.age }} лет</div></div>
-                </li>
-                <li class="flex items-start gap-3">
-                  <i class="fa-solid fa-location-dot text-amber-400 mt-1"></i>
-                  <div><div class="text-xs text-gray-500">Город</div><div>{{ person.city }}</div></div>
-                </li>
-                <li class="flex items-start gap-3">
-                  <i class="fa-solid fa-graduation-cap text-amber-400 mt-1"></i>
-                  <div><div class="text-xs text-gray-500">Обучение</div><div>itlogia · 2025</div></div>
-                </li>
-                <li class="flex items-start gap-3">
-                  <i class="fa-brands fa-angular text-amber-400 mt-1"></i>
-                  <div><div class="text-xs text-gray-500">Фокус</div><div>Angular · TypeScript</div></div>
-                </li>
-                <li class="flex items-start gap-3">
-                  <i class="fa-solid fa-briefcase text-amber-400 mt-1"></i>
-                  <div><div class="text-xs text-gray-500">Статус</div><div class="text-green-400">Открыт к работе</div></div>
-                </li>
-              </ul>
-              <a href="#contact" class="btn-primary w-full py-3 rounded-lg font-semibold text-center inline-flex items-center justify-center gap-2 mt-6">
-                <i class="fa-solid fa-paper-plane text-sm"></i> Написать мне
-              </a>
-            </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+          <div class="stat-card glass rounded-xl p-5 text-center">
+            <div class="text-3xl font-bold gradient-text">{{ person.age }}</div>
+            <div class="text-xs text-gray-400 mt-1">лет жизни</div>
+          </div>
+          <div class="stat-card glass rounded-xl p-5 text-center">
+            <div class="text-3xl font-bold gradient-text">{{ studyMonths }}</div>
+            <div class="text-xs text-gray-400 mt-1">мес. обучения</div>
+          </div>
+          <div class="stat-card glass rounded-xl p-5 text-center">
+            <div class="text-3xl font-bold gradient-text">4</div>
+            <div class="text-xs text-gray-400 mt-1">проекта</div>
+          </div>
+          <div class="stat-card glass rounded-xl p-5 text-center">
+            <div class="text-3xl font-bold gradient-text">3</div>
+            <div class="text-xs text-gray-400 mt-1">сертификата</div>
           </div>
         </div>
       </div>
-    </section>
+
+      <div>
+        <div class="glass rounded-2xl p-6 sticky top-24">
+          <h3 class="font-semibold mb-5 flex items-center gap-2">
+            <i class="fa-solid fa-user text-red-500"></i> Кратко обо мне
+          </h3>
+          <ul class="space-y-4 text-sm">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-id-card text-amber-400 mt-1"></i>
+              <div>
+                <div class="text-xs text-gray-500">Имя</div>
+                <div>{{ person.name }}</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-cake-candles text-amber-400 mt-1"></i>
+              <div>
+                <div class="text-xs text-gray-500">Возраст</div>
+                <div>{{ person.age }} лет</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-location-dot text-amber-400 mt-1"></i>
+              <div>
+                <div class="text-xs text-gray-500">Город</div>
+                <div>{{ person.city }}</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-graduation-cap text-amber-400 mt-1"></i>
+              <div>
+                <div class="text-xs text-gray-500">Обучение</div>
+                <div>itlogia · 2025</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-brands fa-angular text-amber-400 mt-1"></i>
+              <div>
+                <div class="text-xs text-gray-500">Фокус</div>
+                <div>Angular · TypeScript</div>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-briefcase text-amber-400 mt-1"></i>
+              <div>
+                <div class="text-xs text-gray-500">Статус</div>
+                <div class="text-green-400">Открыт к работе</div>
+              </div>
+            </li>
+          </ul>
+          <a
+            href="#contact"
+            class="btn-primary w-full py-3 rounded-lg font-semibold text-center inline-flex items-center justify-center gap-2 mt-6"
+          >
+            <i class="fa-solid fa-paper-plane text-sm"></i> Написать мне
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
