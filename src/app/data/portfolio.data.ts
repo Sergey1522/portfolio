@@ -159,8 +159,8 @@ export const PROJECTS: Project[] = [
     tags: ['Angular 21', 'TypeScript', 'Signals', 'SCSS'],
     icon: 'fa-solid fa-calculator',
     color: 'from-red-500 to-orange-500',
-    demo: '#',
-    code: 'https://sergey1522.github.io/nutrition-calculator/',
+    demo: 'https://sergey1522.github.io/nutrition-calculator/',
+    code: 'https://github.com/Sergey1522/nutrition-calculator',
   },
   {
     title: 'Серверная часть (Node.js / Express)',
@@ -168,7 +168,7 @@ export const PROJECTS: Project[] = [
     tags: ['Node.js', 'Express', 'MongoDB', 'REST'],
     icon: 'fa-solid fa-server',
     color: 'from-orange-500 to-amber-500',
-    demo: '#',
+    demo: 'https://github.com/Sergey1522/da-candles-backend',
     code: 'https://github.com/Sergey1522/da-candles-backend',
   },
   {
@@ -177,8 +177,8 @@ export const PROJECTS: Project[] = [
     tags: ['HTML5', 'SCSS', 'Angular', 'Адаптив'],
     icon: 'fa-solid fa-cart-shopping',
     color: 'from-amber-500 to-yellow-500',
-    demo: '#',
-    code: 'https://sergey1522.github.io/da-candles/',
+    demo: 'https://sergey1522.github.io/da-candles/',
+    code: 'https://github.com/Sergey1522/da-candles',
   },
   {
     title: 'Портфолио на Angular',
@@ -186,8 +186,8 @@ export const PROJECTS: Project[] = [
     tags: ['Angular 17+', 'Signals', 'SCSS'],
     icon: 'fa-solid fa-user-tie',
     color: 'from-red-600 to-red-400',
-    demo: '#',
-    code: 'https://sergey1522.github.io/portfolio/',
+    demo: 'https://sergey1522.github.io/portfolio/',
+    code: 'https://github.com/Sergey1522/portfolio/',
   },
 ];
 
